@@ -18,13 +18,13 @@ ENV CGO_ENABLED=0
 WORKDIR /home
 
 RUN curl -Ls "https://github.com/pdfcpu/pdfcpu/archive/refs/tags/$PDFCPU_VERSION.tar.gz" -o pdfcpu.tar.gz &&\
-    tar --strip-components -xvzf pdfcpu.tar.gz
+    tar --strip-components=1 -xvzf pdfcpu.tar.gz
 
 # Install module dependencies.
 RUN go mod download &&\
     go mod verify
 
-RUN go build -o pdfcpu -ldflags "-s -w -X 'main.version -X 'github.com/pdfcpu/pdfcpu/pkg/pdfcpu.VersionStr=$PDFCPU_VERSION' -X main.builtBy=gotenberg" ./cmd/pdfcpu &&\
+RUN go build -o pdfcpu -ldflags "-s -w -X 'main.version=$PDFCPU_VERSION' -X 'github.com/pdfcpu/pdfcpu/pkg/pdfcpu.VersionStr=$PDFCPU_VERSION' -X main.builtBy=gotenberg" ./cmd/pdfcpu &&\
     # Verify installation.
     ./pdfcpu version
 
@@ -40,7 +40,7 @@ ENV CGO_ENABLED=0
 WORKDIR /home
 
 RUN curl -Ls "https://github.com/gotenberg/gotenberg/archive/refs/tags/$GOTENBERG_VERSION.tar.gz" -o gotenberg.tar.gz &&\
-    tar --strip-components -xvzf gotenberg.tar.gz
+    tar --strip-components=1 -xvzf gotenberg.tar.gz
 
 RUN go mod download &&\
     go mod verify
@@ -144,7 +144,7 @@ RUN \
     fonts-sil-padauk \
     fonts-telu \
     fonts-thai-tlwg \
-    fonts-wqy-zenhei\
+    fonts-wqy-zenhei \
     fonts-arphic-ukai \
     fonts-arphic-uming \
     fonts-ipafont-mincho \
