@@ -267,20 +267,15 @@ ARG BUILD_VERSION
 
 # Labels
 LABEL \
-    io.hass.name \
-    io.hass.description \
-    io.hass.arch \
-    io.hass.type \
-    io.hass.version \
-    maintainer Anastay <benoit@anastay.dev>" \
-    org.opencontainers.image.title \
-    org.opencontainers.image.description \
-    org.opencontainers.image.vendor Anastay Add-on" \
-    org.opencontainers.image.authors Anastay <benoit@anastay.dev>" \
-    org.opencontainers.image.licenses \
-    org.opencontainers.image.url \
-    org.opencontainers.image.source \
-    org.opencontainers.image.documentation \
-    org.opencontainers.image.created \
-    org.opencontainers.image.revision \
-    org.opencontainers.image.version
+    io.hass.name="${BUILD_NAME}" \
+    io.hass.description="${BUILD_DESCRIPTION}" \
+    io.hass.arch="${BUILD_ARCH}" \
+    io.hass.type="addon" \
+    io.hass.version="${BUILD_VERSION}" \
+    maintainer="TeoTreter" \
+    org.opencontainers.image.title="${BUILD_NAME}" \
+    org.opencontainers.image.description="${BUILD_DESCRIPTION}" \
+    org.opencontainers.image.vendor="TeoTreter" \
+    org.opencontainers.image.authors="TeoTreter" \
+    org.opencontainers.image.source="https://github.com/TeoTreter/paperless-tika-gotenberg-ha" \
+    org.opencontainers.image.version="${BUILD_VERSION}"
