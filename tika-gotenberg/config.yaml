@@ -1,6 +1,6 @@
 ---
 name: Tika-Gotenberg (Custom)
-version: 0.1.4
+version: 0.1.5
 slug: tika-gotenberg
 description: Apache Tika and Gotenberg for Paperless-ngx with configurable Chromium startup
 url: https://github.com/TeoTreter/paperless-tika-gotenberg-ha
