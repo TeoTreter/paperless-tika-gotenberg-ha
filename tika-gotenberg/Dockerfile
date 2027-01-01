@@ -90,6 +90,11 @@ ARG PDFTK_VERSION="v3.3.3"
 # Copy root filesystem
 COPY rootfs/ /
 
+# GitHub's contents API creates files as 0644; restore executable bits for service scripts.
+RUN chmod +x /etc/s6-overlay/s6-rc.d/gotenberg/run \
+    /etc/s6-overlay/s6-rc.d/tika/run \
+    /usr/bin/pdftk \
+    /usr/bin/tika
 
 RUN \
     # Create a non-root user.
