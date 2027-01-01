@@ -49,32 +49,23 @@ RUN go build -o gotenberg -ldflags "-X 'github.com/gotenberg/gotenberg/v8/cmd.Ve
 
 FROM debian:bookworm AS fetch_tika
 
-ARG CHECK_SIG=true
 ARG TIKA_VERSION="3.1.0"
 
-ENV NEAREST_TIKA_SERVER_URL="https://dlcdn.apache.org/tika/${TIKA_VERSION}/tika-server-standard-${TIKA_VERSION}.jar" \
-    ARCHIVE_TIKA_SERVER_URL="https://archive.apache.org/dist/tika/${TIKA_VERSION}/tika-server-standard-${TIKA_VERSION}.jar" \
-    BACKUP_TIKA_SERVER_URL="https://downloads.apache.org/tika/${TIKA_VERSION}/tika-server-standard-${TIKA_VERSION}.jar" \
-    DEFAULT_TIKA_SERVER_ASC_URL="https://downloads.apache.org/tika/${TIKA_VERSION}/tika-server-standard-${TIKA_VERSION}.jar.asc" \
-    ARCHIVE_TIKA_SERVER_ASC_URL="https://archive.apache.org/dist/tika/${TIKA_VERSION}/tika-server-standard-${TIKA_VERSION}.jar.asc" \
-    TIKA_VERSION=$TIKA_VERSION
-
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
-RUN DEBIAN_FRONTEND=noninteractive apt-get update && apt-get --no-install-recommends -y install \
-    gnupg \
-    wget \
-    ca-certificates \
-    && wget --progress  -t 10 --max-redirect 1 --retry-connrefused -qO- https://downloads.apache.org/tika/KEYS | gpg --import \
-    && wget --progress  -t 10 --max-redirect 1 --retry-connrefused $NEAREST_TIKA_SERVER_URL -O /tika-server-standard.jar || rm /tika-server-standard-${TIKA_VERSION}.jar \
-    && sh -c "[ -f /tika-server-standard-${TIKA_VERSION}.jar ]" || wget --progress  $ARCHIVE_TIKA_SERVER_URL -O /tika-server-standard-${TIKA_VERSION}.jar || rm /tika-server-standard-${TIKA_VERSION}.jar \
-    && sh -c "[ -f /tika-server-standard-${TIKA_VERSION}.jar ]" || wget --progress  $BACKUP_TIKA_SERVER_URL -O /tika-server-standard-${TIKA_VERSION}.jar || rm /tika-server-standard-${TIKA_VERSION}.jar \
-    && sh -c "[ -f /tika-server-standard-${TIKA_VERSION}.jar ]" || exit 1 \
-    && wget --progress  -t 10 --max-redirect 1 --retry-connrefused $DEFAULT_TIKA_SERVER_ASC_URL -O /tika-server-standard-${TIKA_VERSION}.jar.asc  || rm /tika-server-standard-${TIKA_VERSION}.jar.asc \
-    && sh -c "[ -f /tika-server-standard-${TIKA_VERSION}.jar.asc ]" || wget --progress  $ARCHIVE_TIKA_SERVER_ASC_URL -O /tika-server-standard-${TIKA_VERSION}.jar.asc || rm /tika-server-standard-${TIKA_VERSION}.jar.asc \
-    && sh -c "[ -f /tika-server-standard-${TIKA_VERSION}.jar.asc ]" || exit 1 \
-    && gpg --verify /tika-server-standard-${TIKA_VERSION}.jar.asc /tika-server-standard-${TIKA_VERSION}.jar \
-    && mv /tika-server-standard-${TIKA_VERSION}.jar /tika-server-standard.jar
 
+RUN set -eux; \
+    apt-get update; \
+    apt-get --no-install-recommends -y install ca-certificates gnupg wget; \
+    wget -q --tries=10 --timeout=30 https://downloads.apache.org/tika/KEYS -O /tmp/tika-KEYS; \
+    gpg --import /tmp/tika-KEYS; \
+    TIKA_JAR="/tika-server-standard-${TIKA_VERSION}.jar"; \
+    TIKA_ASC="${TIKA_JAR}.asc"; \
+    wget -q --tries=10 --timeout=60 "https://archive.apache.org/dist/tika/${TIKA_VERSION}/tika-server-standard-${TIKA_VERSION}.jar" -O "${TIKA_JAR}"; \
+    wget -q --tries=10 --timeout=30 "https://archive.apache.org/dist/tika/${TIKA_VERSION}/tika-server-standard-${TIKA_VERSION}.jar.asc" -O "${TIKA_ASC}"; \
+    gpg --verify "${TIKA_ASC}" "${TIKA_JAR}"; \
+    mv "${TIKA_JAR}" /tika-server-standard.jar; \
+    rm -f "${TIKA_ASC}" /tmp/tika-KEYS; \
+    rm -rf /var/lib/apt/lists/*
 
 # ----------------------------------------------
 # Final stage
