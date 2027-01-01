@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   build:
-    name: Build multi-architecture image
+    name: Build ARM64 Home Assistant add-on image
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -44,9 +44,9 @@ jobs:
           build-args: |
             BUILD_FROM=ghcr.io/hassio-addons/debian-base:7.7.1
             BUILD_ARCH=aarch64
-            BUILD_VERSION=0.1.4
+            BUILD_VERSION=0.1.5
           tags: |
-            ghcr.io/teotreter/paperless-tika-gotenberg:0.1.4
+            ghcr.io/teotreter/paperless-tika-gotenberg:0.1.5
             ghcr.io/teotreter/paperless-tika-gotenberg:latest
           labels: |
             org.opencontainers.image.source=https://github.com/TeoTreter/paperless-tika-gotenberg-ha
