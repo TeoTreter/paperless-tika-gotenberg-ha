@@ -60,9 +60,10 @@ ENV NEAREST_TIKA_SERVER_URL="https://dlcdn.apache.org/tika/${TIKA_VERSION}/tika-
     TIKA_VERSION=$TIKA_VERSION
 
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
-RUN DEBIAN_FRONTEND=noninteractive apt-get update && apt-get --no-install-recommends -y install  gnupg2=2.2.40-1.1 \
-    wget=1.21.3-1+deb12u1 \
-    ca-certificates=20230311 \
+RUN DEBIAN_FRONTEND=noninteractive apt-get update && apt-get --no-install-recommends -y install \
+    gnupg \
+    wget \
+    ca-certificates \
     && wget --progress=dot:giga  -t 10 --max-redirect 1 --retry-connrefused -qO- https://downloads.apache.org/tika/KEYS | gpg --import \
     && wget --progress=dot:giga  -t 10 --max-redirect 1 --retry-connrefused $NEAREST_TIKA_SERVER_URL -O /tika-server-standard.jar || rm /tika-server-standard-${TIKA_VERSION}.jar \
     && sh -c "[ -f /tika-server-standard-${TIKA_VERSION}.jar ]" || wget --progress=dot:giga  $ARCHIVE_TIKA_SERVER_URL -O /tika-server-standard-${TIKA_VERSION}.jar || rm /tika-server-standard-${TIKA_VERSION}.jar \
