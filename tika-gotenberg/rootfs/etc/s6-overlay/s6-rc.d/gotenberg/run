@@ -1,0 +1,5 @@
+#!/command/with-contenv bashio
+cd /home/gotenberg
+export CHROMIUM_START_TIMEOUT="$(bashio::config 'chromium_start_timeout')"
+export CHROMIUM_AUTO_START="$(bashio::config 'chromium_auto_start')"
+exec s6-setuidgid gotenberg /usr/bin/gotenberg
