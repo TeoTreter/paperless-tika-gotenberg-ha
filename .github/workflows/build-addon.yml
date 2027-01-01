@@ -43,10 +43,10 @@ jobs:
           push: true
           build-args: |
             BUILD_FROM=ghcr.io/hassio-addons/debian-base:7.7.1
-            BUILD_ARCH=multi
-            BUILD_VERSION=0.1.3
+            BUILD_ARCH=aarch64
+            BUILD_VERSION=0.1.4
           tags: |
-            ghcr.io/teotreter/paperless-tika-gotenberg:0.1.3
+            ghcr.io/teotreter/paperless-tika-gotenberg:0.1.4
             ghcr.io/teotreter/paperless-tika-gotenberg:latest
           labels: |
             org.opencontainers.image.source=https://github.com/TeoTreter/paperless-tika-gotenberg-ha
