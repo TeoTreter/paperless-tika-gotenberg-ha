@@ -8,7 +8,6 @@ image: ghcr.io/teotreter/paperless-tika-gotenberg
 init: false
 arch:
   - aarch64
-  - amd64
 startup: system
 ports:
   3000/tcp: null
