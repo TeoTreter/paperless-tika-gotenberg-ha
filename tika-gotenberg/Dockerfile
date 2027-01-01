@@ -228,15 +228,15 @@ RUN \
 # Credits:
 # https://github.com/arachnys/athenapdf/issues/69.
 # https://github.com/arachnys/athenapdf/commit/ba25a8d80a25d08d58865519c4cd8756dc9a336d.
-COPY --from /home/build/fonts.conf /etc/fonts/conf.d/100-gotenberg.conf
+COPY --from=gotenberg-binary-stage /home/build/fonts.conf /etc/fonts/conf.d/100-gotenberg.conf
 
 # Copy the pdfcpu binary from the pdfcpu-binary-stage.
-COPY --from /home/pdfcpu /usr/bin/
+COPY --from=pdfcpu-binary-stage /home/pdfcpu /usr/bin/pdfcpu
 
 # Copy the Gotenberg binary from the gotenberg-binary-stage.
-COPY --from /home/gotenberg /usr/bin/
+COPY --from=gotenberg-binary-stage /home/gotenberg /usr/bin/gotenberg
 
-COPY --from /tika-server-standard.jar /usr/bin/tika-server-standard.jar
+COPY --from=fetch_tika /tika-server-standard.jar /usr/bin/tika-server-standard.jar
 
 # Environment variables required by modules or else.
 ENV CHROMIUM_BIN_PATH=/usr/bin/chromium
